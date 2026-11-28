@@ -15,6 +15,13 @@ npm run dev
 - App: http://localhost:5173
 - API: http://localhost:5000/api/health
 
+- UI
+- <img width="900" height="400" alt="Screenshot 2026-11-28 190003" src="https://github.com/user-attachments/assets/e4601240-be28-4f95-9953-af460ab2489e" />
+
+-<img width="900" height="400" alt="Screenshot 2026-11-28 190109" src="https://github.com/user-attachments/assets/3e8f8b9f-8212-4ba1-913d-0748acddc22d" />
+
+
+
 The login page prints that health check: database, Places, and the assistant. Places and the assistant stay "missing" until you add keys. The rest of the app still works. You can pin a place by typing coordinates.
 
 Copy `server/.env.example` if `server/.env` is missing. Copy `client/.env.example` to `client/.env` before setting a Maps key. Restart the process after changing either file. `node --watch` does not reload when only `.env` changes.
