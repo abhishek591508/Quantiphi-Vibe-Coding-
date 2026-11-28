@@ -53,6 +53,16 @@ export const activitySchema = z.object({
   destinationId: z.string().nullable().optional(),
 });
 
+export const packingSchema = z.object({
+  label: z.string().trim().min(1, "Name the item.").max(80),
+});
+
+export const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name the contact.").max(80),
+  phone: z.string().trim().min(3, "Add a phone number.").max(40),
+  note: z.string().trim().max(120).optional().default(""),
+});
+
 export const chatSchema = z.object({
   text: z.string().trim().min(1, "Write a message.").max(2000, "Message is too long."),
 });

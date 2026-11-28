@@ -24,6 +24,17 @@ const destinationSchema = new mongoose.Schema({
   notes: { type: String, default: "" },
 });
 
+const packingItemSchema = new mongoose.Schema({
+  label: { type: String, required: true, trim: true },
+  packed: { type: Boolean, default: false },
+});
+
+const contactSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  phone: { type: String, required: true, trim: true },
+  note: { type: String, default: "" },
+});
+
 const documentSchema = new mongoose.Schema({
   originalName: { type: String, required: true },
   storedName: { type: String, required: true },
@@ -45,6 +56,8 @@ const tripSchema = new mongoose.Schema(
     destinations: { type: [destinationSchema], default: [] },
     days: { type: [daySchema], default: [] },
     documents: { type: [documentSchema], default: [] },
+    packingItems: { type: [packingItemSchema], default: [] },
+    contacts: { type: [contactSchema], default: [] },
   },
   { timestamps: true }
 );

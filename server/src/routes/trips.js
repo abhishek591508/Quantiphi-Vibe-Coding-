@@ -5,6 +5,8 @@ import {
   activitySchema,
   customPlaceSchema,
   notesSchema,
+  contactSchema,
+  packingSchema,
   placeSchema,
   tripCreateSchema,
   tripPatchSchema,
@@ -12,14 +14,19 @@ import {
 import { presentSummary, presentTrip } from "../services/present.js";
 import {
   addActivity,
+  addContact,
   addCustomDestination,
+  addPackingItem,
   addPlaceDestination,
   createTrip,
   deleteTrip,
   listTrips,
   loadOwnedTrip,
   removeActivity,
+  removeContact,
   removeDestination,
+  removePackingItem,
+  togglePackingItem,
   updateActivity,
   updateDestinationNotes,
   updateTrip,
@@ -82,6 +89,33 @@ router.post("/:id/days/:date/activities", asyncHandler(async (req, res) => {
 router.patch("/:id/days/:date/activities/:activityId", asyncHandler(async (req, res) => {
   const input = activitySchema.parse(req.body ?? {});
   const trip = await updateActivity(req.userId, req.params.id, req.params.date, req.params.activityId, input);
+  res.json({ trip: presentTrip(trip) });
+}));
+
+router.post("/:id/packing", asyncHandler(async (req, res) => {
+  const input = packingSchema.parse(req.body);
+  const trip = await addPackingItem(req.userId, req.params.id, input.label);
+  res.status(201).json({ trip: presentTrip(trip) });
+}));
+
+router.patch("/:id/packing/:itemId", asyncHandler(async (req, res) => {
+  const trip = await togglePackingItem(req.userId, req.params.id, req.params.itemId);
+  res.json({ trip: presentTrip(trip) });
+}));
+
+router.delete("/:id/packing/:itemId", asyncHandler(async (req, res) => {
+  const trip = await removePackingItem(req.userId, req.params.id, req.params.itemId);
+  res.json({ trip: presentTrip(trip) });
+}));
+
+router.post("/:id/contacts", asyncHandler(async (req, res) => {
+  const input = contactSchema.parse(req.body);
+  const trip = await addContact(req.userId, req.params.id, input);
+  res.status(201).json({ trip: presentTrip(trip) });
+}));
+
+router.delete("/:id/contacts/:contactId", asyncHandler(async (req, res) => {
+  const trip = await removeContact(req.userId, req.params.id, req.params.contactId);
   res.json({ trip: presentTrip(trip) });
 }));
 

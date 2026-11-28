@@ -225,6 +225,47 @@ export async function removeActivity(userId, tripId, date, activityId) {
   return trip;
 }
 
+export async function addPackingItem(userId, tripId, label) {
+  const trip = await loadOwnedTrip(userId, tripId);
+  trip.packingItems.push({ label, packed: false });
+  await trip.save();
+  return trip;
+}
+
+export async function togglePackingItem(userId, tripId, itemId) {
+  const trip = await loadOwnedTrip(userId, tripId);
+  const item = trip.packingItems.id(itemId);
+  if (!item) throw fail(404, "NOT_FOUND", "Packing item not found.");
+  item.packed = !item.packed;
+  await trip.save();
+  return trip;
+}
+
+export async function removePackingItem(userId, tripId, itemId) {
+  const trip = await loadOwnedTrip(userId, tripId);
+  const before = trip.packingItems.length;
+  trip.packingItems.pull(itemId);
+  if (trip.packingItems.length === before) throw fail(404, "NOT_FOUND", "Packing item not found.");
+  await trip.save();
+  return trip;
+}
+
+export async function addContact(userId, tripId, input) {
+  const trip = await loadOwnedTrip(userId, tripId);
+  trip.contacts.push(input);
+  await trip.save();
+  return trip;
+}
+
+export async function removeContact(userId, tripId, contactId) {
+  const trip = await loadOwnedTrip(userId, tripId);
+  const before = trip.contacts.length;
+  trip.contacts.pull(contactId);
+  if (trip.contacts.length === before) throw fail(404, "NOT_FOUND", "Contact not found.");
+  await trip.save();
+  return trip;
+}
+
 export function matchDestinationId(trip, name) {
   if (!name) return null;
   const found = trip.destinations.find(
