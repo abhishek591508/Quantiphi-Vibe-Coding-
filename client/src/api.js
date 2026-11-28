@@ -50,6 +50,12 @@ export const api = {
   updateActivity: (id, date, activityId, body) => request(`/api/trips/${id}/days/${date}/activities/${activityId}`, { method: "PATCH", body }),
   deleteActivity: (id, date, activityId) => request(`/api/trips/${id}/days/${date}/activities/${activityId}`, { method: "DELETE" }),
 
+  addPackingItem: (id, label) => request(`/api/trips/${id}/packing`, { method: "POST", body: { label } }),
+  togglePackingItem: (id, itemId) => request(`/api/trips/${id}/packing/${itemId}`, { method: "PATCH" }),
+  deletePackingItem: (id, itemId) => request(`/api/trips/${id}/packing/${itemId}`, { method: "DELETE" }),
+  addContact: (id, body) => request(`/api/trips/${id}/contacts`, { method: "POST", body }),
+  deleteContact: (id, contactId) => request(`/api/trips/${id}/contacts/${contactId}`, { method: "DELETE" }),
+
   uploadDocument: (id, file) => {
     const form = new FormData();
     form.append("file", file);

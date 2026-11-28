@@ -8,6 +8,8 @@ import { PlaceSearch } from "../components/destinations/PlaceSearch";
 import { DestinationList } from "../components/destinations/DestinationList";
 import { Timeline } from "../components/timeline/Timeline";
 import { Documents } from "../components/documents/Documents";
+import { PackingList } from "../components/packing/PackingList";
+import { Contacts } from "../components/contacts/Contacts";
 import { ChatDrawer } from "../components/assistant/ChatDrawer";
 import { useTrip } from "../hooks/useTrip";
 import { formatRange, toMoney } from "../format";
@@ -151,6 +153,10 @@ export function Workspace() {
           </div>
         </div>
         <Timeline trip={trip} onChange={reload} />
+        <div className="split">
+          <PackingList trip={trip} onChange={reload} />
+          <Contacts trip={trip} onChange={reload} />
+        </div>
         <Documents trip={trip} onChange={reload} />
       </main>
       {!chatOpen && (

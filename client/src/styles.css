@@ -252,6 +252,11 @@ input:focus, select:focus, textarea:focus {
 }
 .settings-grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); }
 
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.check-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.check-list label { display: flex; gap: 8px; align-items: center; }
+.check-list a, .check-list .meta { display: block; }
+.is-done { text-decoration: line-through; color: var(--muted); }
 .file-btn input { display: none; }
 .doc-list a { font-weight: 600; }
 
